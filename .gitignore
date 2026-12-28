@@ -1,0 +1,6 @@
+# datasets are never committed
+data/
+.venv/
+*.pt
+__pycache__/
+runs/
