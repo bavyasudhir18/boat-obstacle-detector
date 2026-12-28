@@ -6,6 +6,7 @@ Reads   data/modd2/MODD2_annotations_v2_rectified.zip
         data/modd2/MODD2_video_data_rectified.zip
 Writes  data/prepared/images, labels and one image list per split and part
         splits/   which sequences (B) or frames (A) are in train, val and test
+        data/rskd_data.zip   the images, labels and lists, to upload for Colab
 """
 import io
 import json
@@ -110,6 +111,11 @@ def main():
         {p: sorted({kept[i] for i in items}) for p, items in split_b.items()}, indent=2))
     (SPLITS / "split_a_frames.json").write_text(json.dumps(
         {p: sorted(items) for p, items in split_a.items()}, indent=1))
+
+    with zipfile.ZipFile(OUT.parent / "rskd_data.zip", "w") as bundle:
+        for path in sorted([*(OUT / "images").glob("*.jpg"),
+                            *(OUT / "labels").glob("*.txt"), *OUT.glob("*.txt")]):
+            bundle.write(path, path.relative_to(OUT).as_posix())
 
     print(f"kept {len(kept)} frames, {no_image} annotated frames had no image")
     for name, split in (("A", split_a), ("B", split_b)):
