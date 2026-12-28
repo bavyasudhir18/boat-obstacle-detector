@@ -13,9 +13,9 @@ from fastapi.responses import JSONResponse
 from service.detector import Detector, draw
 
 MODEL_PATH = Path(os.getenv("MODEL_PATH", "models/model.onnx"))
-CLASS_ID = int(os.getenv("CLASS_ID", "8"))  # 8 = 'boat' in COCO; 0 for our model
-MODEL_NAME = os.getenv("MODEL_NAME", "yolo11n-coco-placeholder")
-MODEL_VERSION = os.getenv("MODEL_VERSION", "0.1")
+CLASS_ID = int(os.getenv("CLASS_ID", "0"))  # our model has one class: obstacle
+MODEL_NAME = os.getenv("MODEL_NAME", "yolo11n-obstacle-split-b")
+MODEL_VERSION = os.getenv("MODEL_VERSION", "1.0")
 MAX_UPLOAD_MB = 50
 MAX_PIXELS = 25_000_000
 MAX_SECONDS = 20
