@@ -52,7 +52,9 @@ become only a few pixels wide).
 
 ## What still fails
 
-TODO: five images from `failures/`, each with its cause and what you would do.
+Distant boats a few pixels wide are missed, as are boats cut off at the frame edge or
+pale against a wall. Dark shoreline shapes and close-up quay walls cause false alarms.
+Five examples with likely causes: [failures/](failures/README.md).
 
 ## Reproduce
 
